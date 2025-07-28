@@ -1,0 +1,50 @@
+load("@rules_java//java:defs.bzl", "java_binary", "java_package_configuration")
+load("@rules_java//toolchains:default_java_toolchain.bzl", "default_java_toolchain")
+load("@protobuf//bazel:java_proto_library.bzl", "java_proto_library")
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+
+default_java_toolchain(
+    name = "java_toolchain",
+    package_configuration = [
+        ":all_packages",
+    ],
+    source_version = "11",
+    target_version = "11",
+    visibility = ["//visibility:public"],
+)
+
+# This associates a set of javac flags with a set of packages
+java_package_configuration(
+    name = "all_packages",
+    javacopts = [
+        "--release=14",
+    ],
+    packages = ["all_packages_group"],
+)
+
+package_group(
+    name = "all_packages_group",
+    packages = [
+        "//...",
+    ],
+)
+
+proto_library(
+    name = "example_proto",
+    srcs = ["example.proto"],
+)
+
+java_proto_library(
+    name = "example_java_proto",
+    deps = [":example_proto"],
+)
+
+java_binary(
+    name = "main",
+    srcs = ["Main.java"],
+    main_class = "Main",
+    runtime_deps = [
+        "@protobuf-java//jar",
+        ":example_java_proto"
+    ],
+)
