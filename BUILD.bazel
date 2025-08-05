@@ -1,0 +1,43 @@
+load("@rules_jvm_external//:defs.bzl", "java_export")
+load("@rules_java//java:defs.bzl", "java_binary")
+
+java_export(
+  name = "animals",
+  maven_coordinates = "com.example:animals:0.0.1",
+  srcs =[
+    "src/animals/Cat.java"
+  ],
+  deps = [
+  ],
+)
+
+java_export(
+  name = "vehicles",
+  maven_coordinates = "com.example:vehicles:0.0.1",
+  srcs =[
+    "src/vehicles/Car.java"
+  ],
+  deps = [
+  ],
+)
+
+java_export(
+  name = "app",
+  maven_coordinates = "com.example:main:0.0.1",
+  srcs =[
+    "src/app/Main.java"
+  ],
+  deps = [
+    ":animals",
+    ":vehicles",
+  ],
+)
+
+java_binary(
+    name = "main",
+    main_class = "app.Main",
+    runtime_deps = [
+        ":app",
+    ],
+)
+
